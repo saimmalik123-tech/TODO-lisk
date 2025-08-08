@@ -1,0 +1,132 @@
+/* === Dark Theme Defaults via :root === */
+:root {
+    --bg-color: #121212;
+    --text-color: #ffffff;
+    --card-bg: #1e1e1e;
+    --input-bg: #2a2a2a;
+    --border-color: #333;
+    --button-bg: #333;
+    --button-text: #fff;
+    --delete-bg: #ff4d4d;
+    --delete-text: #fff;
+}
+
+/* === Light Theme Override === */
+body.light {
+    --bg-color: #f9f9f9;
+    --text-color: #222;
+    --card-bg: #fff;
+    --input-bg: #fff;
+    --border-color: #ccc;
+    --button-bg: #eaeaea;
+    --button-text: #000;
+    --delete-bg: #ffdddd;
+    --delete-text: #a00;
+}
+
+/* === Reset === */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: sans-serif;
+    padding: 2rem;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+h1 {
+    text-align: center;
+    margin-bottom: 1.5rem;
+}
+
+/* === Input Field === */
+input[type="text"] {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    margin-bottom: 1rem;
+    border: 1px solid var(--border-color);
+    border-radius: 5px;
+    background-color: var(--input-bg);
+    color: var(--text-color);
+}
+
+/* === Task List === */
+ul {
+    list-style: none;
+    padding: 1rem;
+    background-color: var(--card-bg);
+    border-radius: 5px;
+    border: 1px solid var(--border-color);
+    margin-bottom: 1rem;
+}
+
+ul li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid var(--border-color);
+}
+
+ul li:last-child {
+    border-bottom: none;
+}
+
+/* === Delete Button === */
+ul li button {
+    background-color: var(--delete-bg);
+    color: var(--delete-text);
+    border: none;
+    border-radius: 5px;
+    padding: 0.4rem 0.8rem;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+ul li button:hover {
+    background-color: #ff2e2e;
+}
+
+/* === Bottom Controls === */
+.btn {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+/* === Buttons and Select === */
+.btn button,
+.btn select {
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--border-color);
+    background-color: var(--button-bg);
+    color: var(--button-text);
+    border-radius: 5px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.btn button:hover,
+.btn select:hover {
+    opacity: 0.9;
+}
+
+/* === Responsive Design === */
+@media (max-width: 600px) {
+    .btn {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .btn button,
+    .btn select {
+        width: 100%;
+    }
+}
